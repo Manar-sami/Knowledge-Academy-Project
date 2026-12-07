@@ -6,6 +6,7 @@ internal class ApplicationdbContext:DbContext
 
 
    public DbSet<Trainer>Trainers{get;set;}
+   public DbSet<Course>Courses{get;set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         base.OnConfiguring(optionsBuilder);
