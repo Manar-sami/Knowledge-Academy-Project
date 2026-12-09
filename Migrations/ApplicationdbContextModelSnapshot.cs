@@ -39,12 +39,12 @@ namespace Knowledge_Academy.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("trainerId")
+                    b.Property<int>("TrainerId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("trainerId");
+                    b.HasIndex("TrainerId");
 
                     b.ToTable("Courses");
                 });
@@ -77,10 +77,10 @@ namespace Knowledge_Academy.Migrations
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("EnrollmentDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("EnrollmentDate")
+                        .HasColumnType("date");
 
-                    b.Property<decimal>("Grade")
+                    b.Property<decimal?>("Grade")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("CourseId", "StudentId");
@@ -113,13 +113,13 @@ namespace Knowledge_Academy.Migrations
 
             modelBuilder.Entity("Course", b =>
                 {
-                    b.HasOne("Trainer", "trainer")
+                    b.HasOne("Trainer", "Trainer")
                         .WithMany("Courses")
-                        .HasForeignKey("trainerId")
+                        .HasForeignKey("TrainerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("trainer");
+                    b.Navigation("Trainer");
                 });
 
             modelBuilder.Entity("StudentCourses", b =>

@@ -9,6 +9,6 @@ internal class StudentCourses
     public Course Course {get;set;}
     public int StudentId {get;set;}
     public Student Student {get;set;}
-    public DateTime EnrollmentDate {get;set;}
-    public decimal Grade {get;set;}
+    public DateOnly EnrollmentDate {get;set;}
+    public decimal? Grade {get;set;}
 }
