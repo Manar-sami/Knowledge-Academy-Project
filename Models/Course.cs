@@ -8,5 +8,7 @@ internal class Course
     public int Hours {get;set;} 
 
     public Trainer trainer {get;set;}
+      public List<StudentCourses> studentCourses {get;set;}
+
 
 }
